@@ -1,8 +1,1 @@
-<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1">
-<style>body{margin:0;font-family:sans-serif;background:#000;color:#fff} .top{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #333;position:sticky;top:0;background:#000} a{color:#fff;text-decoration:none} .post{border-bottom:1px solid #222;padding:10px} .post img{width:100%;border-radius:8px;margin-top:8px} .actions{padding:8px 0} .comment{font-size:14px;color:#ccc}</style>
-</head><body>
-<div class="top"><b>📸 @{{me}}</b><div><a href="/upload">+ </a> | <a href="/chat">💬</a> | <a href="/logout">Salir</a></div></div>
-{% for p in posts %}
-<div class="post"><b>@{{p.user}}</b> - {{p.desc}}<br>{% if p.img %}<img src="/static/uploads/{{p.img}}">{% endif %}<div class="actions"><a href="/like/{{p.id}}">❤️ {{p.likes|length}} likes</a></div>{% for c in p.comments %}<div class="comment"><b>{{c.user}}</b>: {{c.text}}</div>{% endfor %}<form method="post" action="/comment/{{p.id}}" style="display:flex;margin-top:5px"><input name="text" placeholder="Comenta..." style="flex:1;padding:6px"><button>Enviar</button></form></div>
-{% else %}<p style="text-align:center;padding:20px">No hay posts, ¡se el primero!</p>{% endfor %}
-</body></html>
+<h2>Feed {{me}} - <a href=/upload>Subir foto</a> - <a href=/chat>Chats</a> - <a href=/logout>Salir</a></h2>{% for p in posts %}<div><b>{{p.user}}</b>: {{p.desc}} - Likes: {{p.likes|length}} <a href=/like/{{p.id}}>Like</a><form action=/comment/{{p.id}} method=post><input name=text placeholder=comenta><button>OK</button></form></div><hr>{% endfor %}

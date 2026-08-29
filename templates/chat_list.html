@@ -1,3 +1,1 @@
-<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1">
-<style>body{font-family:sans-serif;background:#fff;margin:0} .u{padding:15px;border-bottom:1px solid #eee} a{color:#000;text-decoration:none;font-weight:bold}</style>
-</head><body><h2 style="padding:10px">Chats</h2><a href="/feed" style="padding:10px">← Feed</a>{% for u in users %}<div class="u"><a href="/chat/{{u}}">@{{u}}</a></div>{% endfor %}</body></html>
+<h2>Chats</h2>{% for u in users %}<p><a href=/chat/{{u}}>{{u}}</a></p>{% endfor %}
